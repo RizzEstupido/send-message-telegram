@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirim Pesan Telegram</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #0088cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #006f9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kirim Pesan ke Telegram</h2>
+    <input type="text" id="targetId" placeholder="ID Target">
+    <textarea id="message" rows="3" placeholder="Pesan..."></textarea>
+    <input type="number" id="count" min="1" max="5" value="1" placeholder="Jumlah (max 5)">
+    <button onclick="sendMessage()">Kirim</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "8229088190:AAFz_FCn24LSSEZU-6Vr13UvE8lnlZpw4X4;
+    
+    async function sendMessage() {
+      const targetId = document.getElementById("targetId").value.trim();
+      const message = document.getElementById("message").value.trim();
+      let count = parseInt(document.getElementById("count").value);
+      const status = document.getElementById("status");
+
+      if (!targetId || !message) {
+        status.innerText = "Harap isi semua field!";
+        return;
+      }
+
+      if (count > 10000000) count = 10000000; // batasi max 5 pesan
+
+      for (let i = 0; i < count; i++) {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: targetId,
+            text: message
+          })
+        });
+      }
+      status.innerText = `Pesan terkirim (${count}x) ✅`;
+    }
+  </script>
+</body>
+</html>
